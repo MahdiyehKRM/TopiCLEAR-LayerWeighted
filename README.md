@@ -114,44 +114,11 @@ The performance comparisons across all four benchmarks (stored in the `results/`
 ![AG News Comparison](Improved-TopiCLEAR/results/Agnews.png)
 
 #### Reddit Benchmark
-![Reddit Comparison](results/Reddit.png)
+![Reddit Comparison](Improved-TopiCLEAR/results/Reddit.png)
 
 #### Tweet Benchmark
-![Tweet Comparison](results/Tweet.png)
+![Tweet Comparison](Improved-TopiCLEAR/results/Tweet.png)
 
 #### 20News Benchmark
-![20News Comparison](results/20news.png)
+![20News Comparison](Improved-TopiCLEAR/results/20news.png)
 
----
-
-## Repository Structure
-```text
-TopiCLEAR-LayerWeighted/
-├── configs/
-│   └── default.yaml
-├── docs/
-│   └── README_docs.md
-├── experiments/
-│   ├── data_io.py
-│   ├── evaluation.py
-│   ├── preprocessing.py
-│   ├── utils.py
-│   ├── word_ranking.py
-│   └── methods/
-│       └── topiclear_runner.py
-├── results/
-│   ├── Agnews.png
-│   ├── Reddit.png
-│   ├── Tweet.png
-│   └── 20news.png
-├── src/
-│   └── topiclear/
-│       ├── __init__.py
-│       ├── features.py
-│       ├── topiclear.py
-│       └── topiclear_kmeans.py
-├── tests/
-├── pyproject.toml
-├── requirements.txt
-├── CITATION.cff
-└── README.md
