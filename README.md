@@ -8,29 +8,6 @@ This repository introduces an advanced adaptive layer-weighting enhancement for 
 
 The PDF of the original reference paper is included locally within the project's **`Related-Article/`** folder for reference.
 
----
-
-## Table of Contents
-
-- [About the Reference Article](#about-the-reference-article)
-- [Motivation & Enhancement Scope](#motivation--enhancement-scope)
-- [Proposed Methodology](#proposed-methodology)
-  - [Layer Representation Extraction](#layer-representation-extraction)
-  - [Weighted Linear Aggregation](#weighted-linear-aggregation)
-  - [Constrained Grid Search Space](#constrained-grid-search-space)
-- [Experimental Setup](#experimental-setup)
-  - [Datasets](#datasets)
-  - [Baselines & Evaluation Metric](#baselines--evaluation-metric)
-- [Benchmark Results](#benchmark-results)
-  - [Performance Comparison Table](#performance-comparison-table)
-  - [Key Empirical Findings](#key-empirical-findings)
-- [Repository Structure](#repository-structure)
-- [Installation & Setup](#installation--setup)
-- [Citation](#citation)
-- [Author](#author)
-
----
-
 ## About the Reference Article
 
 This project builds upon and enhances the research presented in:
