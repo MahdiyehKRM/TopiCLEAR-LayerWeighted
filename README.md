@@ -10,6 +10,27 @@ Using `sentence-transformers/all-MiniLM-L6-v2` (a 6-layer Transformer backbone),
 
 ---
 
+## Table of Contents
+
+- [Motivation & Problem Statement](#motivation--problem-statement)
+- [Proposed Methodology](#proposed-methodology)
+  - [Layer Representation Extraction](#layer-representation-extraction)
+  - [Weighted Linear Aggregation](#weighted-linear-aggregation)
+  - [Constrained Grid Search Space](#constrained-grid-search-space)
+- [Experimental Setup](#experimental-setup)
+  - [Datasets](#datasets)
+  - [Baselines & Evaluation Metric](#baselines--evaluation-metric)
+- [Benchmark Results](#benchmark-results)
+  - [Performance Comparison Table](#performance-comparison-table)
+  - [In-Depth Analysis & Key Findings](#in-depth-analysis--key-findings)
+  - [Comparative Visualizations](#comparative-visualizations)
+- [Repository Structure](#repository-structure)
+- [Installation & Setup](#installation--setup)
+- [Citation](#citation)
+- [Author](#author)
+
+---
+
 ## Motivation & Problem Statement
 
 Pre-trained Transformer encoders encode language across hierarchical representations:
@@ -106,6 +127,24 @@ Higher values indicate superior agreement between the cluster assignments and th
 
 ---
 
+### Comparative Visualizations
+
+The performance comparisons across all four benchmarks (stored in the `results/` directory) are illustrated below:
+
+#### AG News Benchmark
+![AG News Comparison](results/Agnews.png)
+
+#### Reddit Benchmark
+![Reddit Comparison](results/Reddit.png)
+
+#### Tweet Benchmark
+![Tweet Comparison](results/Tweet.png)
+
+#### 20News Benchmark
+![20News Comparison](results/20news.png)
+
+---
+
 ## Repository Structure
 ```text
 TopiCLEAR-LayerWeighted/
@@ -121,6 +160,11 @@ TopiCLEAR-LayerWeighted/
 │   ├── word_ranking.py
 │   └── methods/
 │       └── topiclear_runner.py
+├── results/
+│   ├── Agnews.png
+│   ├── Reddit.png
+│   ├── Tweet.png
+│   └── 20news.png
 ├── src/
 │   └── topiclear/
 │       ├── __init__.py
