@@ -82,18 +82,3 @@ Performance is measured using the **Adjusted Rand Index (ARI)** against ground-t
 2. **Avoidance of Low-Layer Noise:** Uniform pooling ($L_{\text{all}}$) severely degrades cluster quality (e.g., Reddit ARI drops to $0.0129$), proving that early-layer syntactic noise must be carefully filtered through constrained weighting.
 3. **Domain Adaptation:** Short and noisy texts (Reddit, Tweet) benefit more from intermediate layer contributions ($w_4 + w_5 \approx 26\%\text{--}28\%$), whereas long-form technical texts (20News) require dominant final-layer focus ($w_6 = 0.90$).
 
----
-
-## Repository Structure
-```text
-TopiCLEAR-LayerWeighted/
-├── Related-Article/          # Contains the official reference paper PDF (Fujita et al., 2026)
-├── configs/                  # Configuration YAML files
-├── docs/                     # Additional documentation
-├── experiments/              # Experimental evaluation scripts and data loaders
-├── results/                  # Generated experimental plots and evaluation metrics
-├── src/
-│   └── topiclear/            # Core TopiCLEAR implementation and feature extraction modules
-├── tests/                    # Unit tests
-├── pyproject.toml            # Project dependencies and packaging metadata
-└── README.md                 # Project documentation
