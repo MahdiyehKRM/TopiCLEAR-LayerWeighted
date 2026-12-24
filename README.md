@@ -6,7 +6,7 @@
 
 This repository introduces an adaptive layer-weighting enhancement for document representation within the **TopiCLEAR** unsupervised topic clustering framework. Rather than solely depending on the final Transformer layer ($L_{\text{last}}$) or applying an unweighted combination across all hidden layers ($L_{\text{all}}$), this project designs, implements, and evaluates systematic linear combinations of intermediate and upper-level Transformer encoder representations.
 
-This work directly extends and improves upon the foundation established by Fujita et al. (2026/2027) in their paper [*TopiCLEAR: Adaptive embedding clustering for interpretable topic discovery from short texts*](https://doi.org/10.1016/j.eswa.2026.133996), published in *Expert Systems With Applications*.
+This work directly extends and improves upon the foundation established by Fujita et al. (2025/2026) in their paper [*TopiCLEAR: Adaptive embedding clustering for interpretable topic discovery from short texts*](https://doi.org/10.1016/j.eswa.2026.133996), published in *Expert Systems With Applications*.
 
 The complete official article PDF is made available locally within this repository inside the **`Related-Article/`** directory.
 
