@@ -10,6 +10,26 @@ Using `sentence-transformers/all-MiniLM-L6-v2` (a 6-layer Transformer backbone),
 
 ---
 
+## Table of Contents
+
+- [Motivation & Problem Statement](#motivation--problem-statement)
+- [Proposed Methodology](#proposed-methodology)
+  - [Layer Representation Extraction](#layer-representation-extraction)
+  - [Weighted Linear Aggregation](#weighted-linear-aggregation)
+  - [Constrained Grid Search Space](#constrained-grid-search-space)
+- [Experimental Setup](#experimental-setup)
+  - [Datasets](#datasets)
+  - [Baselines & Evaluation Metric](#baselines--evaluation-metric)
+- [Benchmark Results](#benchmark-results)
+  - [Performance Comparison Table](#performance-comparison-table)
+  - [In-Depth Analysis & Key Findings](#in-depth-analysis--key-findings)
+- [Repository Structure](#repository-structure)
+- [Installation & Setup](#installation--setup)
+- [Citation](#citation)
+- [Author](#author)
+
+---
+
 ## Motivation & Problem Statement
 
 Pre-trained Transformer encoders encode language across hierarchical representations:
@@ -106,47 +126,29 @@ Higher values indicate superior agreement between the cluster assignments and th
 
 ---
 
-### Comparative Visualizations
-
-The performance comparisons across all four benchmarks are illustrated below:
-
-#### AG News Benchmark
-![AG News Comparison](Agnews.png)
-
-#### Reddit Benchmark
-![Reddit Comparison](Reddit.png)
-
-#### Tweet Benchmark
-![Tweet Comparison](Tweet.png)
-
-#### 20News Benchmark
-![20News Comparison](20news.png)
-
----
-
 ## Repository Structure
 ```text
 TopiCLEAR-LayerWeighted/
-├── README.md                                # Project documentation and empirical findings
-├── requirements.txt                         # Python dependencies
-├── pyproject.toml                           # Configuration metadata
-├── Agnews.png                               # Performance chart: AG News
-├── Reddit.png                               # Performance chart: Reddit
-├── Tweet.png                                # Performance chart: Tweet
-├── 20news.png                               # Performance chart: 20News
-│
-├── Improved-TopiCLEAR/
-│   ├── src/
-│   │   └── topiclear/                       # Core TopiCLEAR clustering implementation
-│   │       ├── topiclear.py
-│   │       ├── topiclear_kmeans.py
-│   │       └── features.py
-│   ├── experiments/                         # Preprocessing, evaluation, and utilities
-│   │       ├── evaluation.py
-│   │       ├── preprocessing.py
-│   │       └── data_io.py
-│   │
-│   ├── run_agnews.ipynb                     # AG News grid-search evaluation notebook
-│   ├── run_reddit.ipynb                     # Reddit grid-search evaluation notebook
-│   ├── run_tweet.ipynb                      # Tweet grid-search evaluation notebook
-│   └── run_20news.ipynb                     # 20News grid-search evaluation notebook
+├── configs/
+│   └── default.yaml
+├── docs/
+│   └── README_docs.md
+├── experiments/
+│   ├── data_io.py
+│   ├── evaluation.py
+│   ├── preprocessing.py
+│   ├── utils.py
+│   ├── word_ranking.py
+│   └── methods/
+│       └── topiclear_runner.py
+├── src/
+│   └── topiclear/
+│       ├── __init__.py
+│       ├── features.py
+│       ├── topiclear.py
+│       └── topiclear_kmeans.py
+├── tests/
+├── pyproject.toml
+├── requirements.txt
+├── CITATION.cff
+└── README.md
