@@ -10,28 +10,6 @@ Using `sentence-transformers/all-MiniLM-L6-v2` (a 6-layer Transformer backbone),
 
 ---
 
-## Table of Contents
-
-- [Motivation & Problem Statement](#motivation--problem-statement)
-- [Proposed Methodology](#proposed-methodology)
-  - [Layer Representation Extraction](#layer-representation-extraction)
-  - [Weighted Linear Aggregation](#weighted-linear-aggregation)
-  - [Constrained Grid Search Space](#constrained-grid-search-space)
-- [Experimental Setup](#experimental-setup)
-  - [Datasets](#datasets)
-  - [Baselines & Evaluation Metric](#baselines--evaluation-metric)
-- [Benchmark Results](#benchmark-results)
-  - [Performance Comparison Table](#performance-comparison-table)
-  - [In-Depth Analysis & Key Findings](#in-depth-analysis--key-findings)
-  - [Comparative Visualizations](#comparative-visualizations)
-- [Repository Structure](#repository-structure)
-- [Installation & Setup](#installation--setup)
-- [Reproducing Experiments](#reproducing-experiments)
-- [Citation](#citation)
-- [Author](#author)
-
----
-
 ## Motivation & Problem Statement
 
 Pre-trained Transformer encoders encode language across hierarchical representations:
