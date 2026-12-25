@@ -1,6 +1,5 @@
 # TopiCLEAR-LayerWeighted: Adaptive Multi-Layer Embedding Aggregation for Topic Modeling
 
-[![Python](https://img.shields.io/badge/Python-3.10%20%7C%203.11-blue.svg)](https://www.python.org/)
 [![License](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 [![Framework](https://img.shields.io/badge/Base-TopiCLEAR-orange.svg)](https://github.com/aoi8716/TopiCLEAR)
 
