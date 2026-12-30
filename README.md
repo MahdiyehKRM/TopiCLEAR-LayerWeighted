@@ -13,7 +13,6 @@ Using `sentence-transformers/all-MiniLM-L6-v2` (a 6-layer Transformer backbone),
 
 ---
 
-
 ## About the Reference Article (TopiCLEAR)
 
 This project builds upon the foundational research presented in:
@@ -34,6 +33,50 @@ TopiCLEAR addresses topic discovery in three progressive stages:
 3. Iteratively refines the clusters through **Adaptive Dimensionality Reduction (ADR)**, effectively identifying a low-dimensional topic subspace where topic boundaries are sharp and interpretable.
 
 While TopiCLEAR achieved state-of-the-art results on short texts, its default pipeline extracted representations strictly from the final Transformer encoder layer. Our project extends this framework by demonstrating that embedding representations can be significantly enriched prior to dimensionality reduction and clustering through an adaptive multi-layer aggregation scheme.
+
+### Mathematical Formulation of the TopiCLEAR Pipeline
+
+The fundamental mathematics underlying the TopiCLEAR framework can be formalized through the following consecutive stages:
+
+#### 1. Raw Embedding Matrix
+Given a corpus of $N$ documents $\{d_1, d_2, \dots, d_N\}$, each document is encoded into a high-dimensional dense representation via a Transformer encoder ($\text{SBERT}$), yielding the data matrix:
+$$\mathbf{X}_{\text{raw}} = [\mathbf{x}_{\text{raw}, 1}, \mathbf{x}_{\text{raw}, 2}, \dots, \mathbf{x}_{\text{raw}, N}]^\top \in \mathbb{R}^{N \times 384}$$
+
+#### 2. Initial Dimension Reduction & Spherical Normalization
+To filter out high-frequency noise and isotropic variance, Principal Component Analysis ($\text{PCA}$) projects $\mathbf{X}_{\text{raw}}$ to an intermediate subspace of dimension $D = 64$:
+$$\mathbf{X}_D = \text{PCA}(\mathbf{X}_{\text{raw}}, D) \in \mathbb{R}^{N \times D}$$
+
+Each vector is subsequently mapped onto a unit hypersphere via $L_2$-normalization to ensure metric consistency:
+$$\mathbf{y}_{D, n} = \frac{\mathbf{x}_{D, n}}{\|\mathbf{x}_{D, n}\|_2}, \quad \mathbf{Y}_D = [\mathbf{y}_{D, 1}, \dots, \mathbf{y}_{D, N}]^\top \in \mathbb{R}^{N \times D}$$
+
+A secondary $\text{PCA}$ then reduces the dimension to match the degree of freedom of $K$ topics, i.e., $K - 1$:
+$$\mathbf{Y}_{K-1}^{(0)} = \text{PCA}(\mathbf{Y}_D, K - 1) \in \mathbb{R}^{N \times (K - 1)}$$
+
+#### 3. Initial Partitioning
+An initial clustering algorithm (such as $k$-means or Gaussian Mixture Models) is applied to $\mathbf{Y}_{K-1}^{(0)}$ to derive the initial cluster assignment vector $H^{(0)} = \{h_1^{(0)}, \dots, h_N^{(0)}\}$, where $h_n \in \{1, \dots, K\}$.
+
+#### 4. Iterative Adaptive Dimensionality Reduction (ADR via Fisher Discriminant Analysis)
+TopiCLEAR optimizes the discriminant subspace iteratively. Given the pseudo-labels $H^{(t)}$ at iteration $t$, the Between-Class Scatter Matrix ($\mathbf{S}_B$) and Within-Class Scatter Matrix ($\mathbf{S}_W$) are computed over $\mathbf{Y}_D$:
+$$\mathbf{S}_B = \sum_{k=1}^K N_k (\boldsymbol{\mu}_k - \boldsymbol{\mu})(\boldsymbol{\mu}_k - \boldsymbol{\mu})^\top$$
+$$\mathbf{S}_W = \sum_{k=1}^K \sum_{n \in \mathcal{C}_k} (\mathbf{y}_{D, n} - \boldsymbol{\mu}_k)(\mathbf{y}_{D, n} - \boldsymbol{\mu}_k)^\top$$
+where $N_k$ is the number of documents in cluster $\mathcal{C}_k$, $\boldsymbol{\mu}_k$ is the centroid of cluster $k$, and $\boldsymbol{\mu}$ is the global dataset centroid.
+
+The projection matrix $\mathbf{W}_{\text{FDA}} \in \mathbb{R}^{D \times (K-1)}$ is solved by maximizing Fisher's criterion:
+$$\mathbf{W}_{\text{FDA}}^* = \arg\max_{\mathbf{W}} \frac{\text{tr}(\mathbf{W}^\top \mathbf{S}_B \mathbf{W})}{\text{tr}(\mathbf{W}^\top \mathbf{S}_W \mathbf{W})}$$
+
+The coordinates are updated and documents are reassigned:
+$$\mathbf{Y}_{K-1}^{(t+1)} = \mathbf{Y}_D \mathbf{W}_{\text{FDA}}^*$$
+$$H^{(t+1)} = \text{Cluster}(\mathbf{Y}_{K-1}^{(t+1)})$$
+
+This alternation repeats until cluster convergence ($\hat{H} = H$) or until a maximum iteration budget is reached.
+
+---
+
+## Architectural Workflow & Infographic
+
+The end-to-end architecture comparing the foundational TopiCLEAR pipeline with our proposed layer-weighting mechanism is illustrated below:
+
+![TopiCLEAR LayerWeighted Architecture](Improved-TopiCLEAR/Infographic/infographic%20(2).png)
 
 ---
 
@@ -168,6 +211,8 @@ The performance comparisons across all four benchmarks (stored in the `Improved-
 TopiCLEAR-LayerWeighted/
 ├── Related-Article/          # Contains the official reference paper PDF (Fujita et al., 2026/2027)
 ├── Improved-TopiCLEAR/
+│   ├── Infographic/          # High-resolution architectural and workflow diagrams
+│   │   └── infographic (2).png
 │   └── results/              # Experimental ARI comparison plots (Agnews, Reddit, Tweet, 20news)
 ├── configs/                  # Model configurations (default.yaml)
 ├── docs/                     # Additional technical documentation
