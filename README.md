@@ -91,7 +91,7 @@ This alternating process repeats until the cluster assignments stabilize and con
 
 The end-to-end architecture comparing the foundational TopiCLEAR pipeline with our proposed layer-weighting mechanism is illustrated below:
 
-![TopiCLEAR LayerWeighted Architecture](Improved-TopiCLEAR/Infographic/infographic%20(2).png)
+![TopiCLEAR LayerWeighted Architecture](Improved-TopiCLEAR/Infographic/infographic(2).png)
 
 ---
 
